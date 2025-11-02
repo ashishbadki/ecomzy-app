@@ -36,7 +36,7 @@ function Home() {
       ) : ProductsData.length > 0 ? (
         <div className='max-w-7xl mx-auto p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 min-h-[80vh]'>
           {ProductsData.map((data) => (
-            <Product key={data.id} data={data} />
+            <Product key={data.id} data={data}/>
           ))}
         </div>
       ) : (
