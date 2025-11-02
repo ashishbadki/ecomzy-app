@@ -31,26 +31,19 @@ function Home() {
 
   return (
     <div className=''>
-
-      {
-        loading ? 
-        (<Spinner/>) : 
-        (ProductsData.length > 0 ?
-           (
-             <div className='grid xs:grid-col-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 max-w-6xl p-2 mx-auto space-y-10 space-x-5 min-h-[80vh] '>
-              {
-                ProductsData.map((data) => (
-                  <Product key={data.id} data={data}/>
-                ))
-              }
-             </div>
-            ) :
-           
-           (<div className='h-[80vh] flex justify-center items-center'> <p className='text-2xl font-semibold text-gray-800 italic'>No Data Found</p> </div>)
-
-        )
-      }
-
+      {loading ? (
+        <Spinner />
+      ) : ProductsData.length > 0 ? (
+        <div className='max-w-7xl mx-auto p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 min-h-[80vh]'>
+          {ProductsData.map((data) => (
+            <Product key={data.id} data={data} />
+          ))}
+        </div>
+      ) : (
+        <div className='h-[80vh] flex justify-center items-center'>
+          <p className='text-2xl font-semibold text-gray-800 italic'>No Data Found</p>
+        </div>
+      )}
     </div>
   )
 }

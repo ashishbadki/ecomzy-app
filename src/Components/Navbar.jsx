@@ -3,44 +3,37 @@ import { NavLink } from 'react-router-dom'
 import { IoCart } from "react-icons/io5";
 import { useSelector } from 'react-redux';
 import EcommLogo from '../assets/EcommLogo.jpeg'
+import EcommLogoAlt from '../assets/EcommLogoAlt.svg'
 
 function Navbar() {
-  const {cart} = useSelector((state) => state);
+  const { cart } = useSelector((state) => state);
+
+  // show total quantity in cart (sum of qty if present)
+  const totalQty = cart.reduce((s, it) => s + (it.qty || 1), 0);
 
   return (
-    <div className='w-full flex justify-around items-center gap-20 h-16 max-w-8xl shadow-xl bg-slate-700'>
+    <header className="w-full bg-gradient-to-r from-teal-700 via-cyan-600 to-sky-600 shadow-md">
+      <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+        <NavLink to="/" className="flex items-center gap-4">
+          {/* small matching badge/logo */}
+          <img src={EcommLogoAlt} alt="alt-logo" className="w-24 h-auto hidden sm:block" />
+        </NavLink>
 
-        <div>
-            <NavLink to='/' className=''>
-             <img 
-               className='w-[250px] h-[65px]' 
-               src={EcommLogo}
-              />
-            </NavLink>
-        </div> 
+        <nav className="flex items-center gap-8">
+          <NavLink to="/" className="text-white text-lg font-medium hover:text-sky-200 transition-colors">
+            Home
+          </NavLink>
 
-        <div className='flex gap-10 justify-center items-center'>
-            <NavLink 
-              to='/' 
-              className="text-white text-lg font-[500] hover:text-blue-400 transition-all duration-200 indent-6">
-              Home 
-            </NavLink>
-            <NavLink 
-              to='/cart'
-              className='relative'> 
-              < IoCart className='w-[30px] h-[30px] text-white text-2xl hover:text-blue-200 transition-all duration-200' /> 
-              {
-                cart.length > 0&&
-                <span className='absolute -top-1 -right-2 bg-green-600 text-xs w-5 h-5 flex justify-center item-center animate-bounce rounded-full text-white'> {cart.length} </span>
-              }
-            </NavLink>
-        </div>
-
-       
-
-    </div>
-
-  )
+          <NavLink to="/cart" className="relative flex items-center">
+            <IoCart className="w-7 h-7 text-white hover:text-sky-200 transition-colors" />
+            {totalQty > 0 && (
+              <span className="absolute -top-2 -right-3 bg-rose-500 text-xs w-6 h-6 flex justify-center items-center rounded-full text-white font-semibold shadow-md">{totalQty}</span>
+            )}
+          </NavLink>
+        </nav>
+      </div>
+    </header>
+  );
 }
 
 export default Navbar
